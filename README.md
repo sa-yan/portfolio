@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Sayan Mondal — Portfolio
 
-## Getting Started
+An editorial, light + amber portfolio built with Next.js 16, TypeScript, Tailwind CSS v4, GSAP and Framer Motion, with Lenis smooth scrolling.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit your content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything on the site — name, tagline, roles, stats, skills, projects, education, coding profiles, socials — lives in one file:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/data/site.ts
+```
 
-## Learn More
+Search for `TODO` in that file to find placeholder social/profile links that need your real handles (GitHub, LinkedIn, LeetCode, GeeksforGeeks).
 
-To learn more about Next.js, take a look at the following resources:
+Your photo is `public/sayan.png` — replace the file to update it everywhere.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/components/Hero.tsx` — intro animation, interactive dot grid, role ticker
+- `src/components/About.tsx` — bio, animated stat counters, "what I do"
+- `src/components/Projects.tsx` — project cards (data-driven)
+- `src/components/Resume.tsx` — education timeline + coding profiles
+- `src/components/Contact.tsx` — contact CTA + footer
+- `src/components/SmoothScroll.tsx` — Lenis + GSAP ScrollTrigger wiring
 
-## Deploy on Vercel
+All animations respect `prefers-reduced-motion`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
